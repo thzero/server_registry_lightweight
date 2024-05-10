@@ -1,6 +1,6 @@
 import Constants from '../../../constants.js';
 
-import LibraryUtility from '@thzero/library_common/utility/index.js';
+import LibraryCommonUtility from '@thzero/library_common/utility/index.js';
 
 import Service from '@thzero/library_server/service/index.js';
 
@@ -23,7 +23,7 @@ class LightweightResourceDiscoveryService extends Service {
 		setInterval((async function () {
 			let correlationId = null;
 			try {
-				correlationId = LibraryUtility.generateId();
+				correlationId = LibraryCommonUtility.generateId();
 				await this._repositoryRegistry.cleanup(correlationId, cleanupInterval);
 			}
 			catch(err) {

@@ -1,7 +1,7 @@
 import Constants from '../../../constants.js';
 import LibraryCommonServiceConstants from '@thzero/library_common_service/constants.js';
 
-import LibraryUtility from '@thzero/library_common/utility/index.js';
+import LibraryCommonUtility from '@thzero/library_common/utility/index.js';
 
 import Service from '@thzero/library_server/service/index.js';
 
@@ -36,7 +36,7 @@ class HealthCheckLightweightResourceDiscoveryService extends Service {
 		setInterval((async function () {
 			let correlationId = null;
 			try {
-				correlationId = LibraryUtility.generateId();
+				correlationId = LibraryCommonUtility.generateId();
 				await this._healthCheck(correlationId);
 			}
 			catch(err) {

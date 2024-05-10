@@ -6,7 +6,7 @@
 			"request": "launch",
 			"name": "Node: Nodemon",
 			"runtimeExecutable": "nodemon",
-			"runtimeArgs":["--experimental-specifier-resolution","node"],
+			"runtimeArgs":[],
 			"program": "${workspaceFolder}/index.js",
 			"restart": true,
 			"console": "integratedTerminal",
@@ -16,15 +16,14 @@
 		{
 			"type": "node",
 			"request": "launch",
-			"name": "Node: Nodemon - ESM",
+			"name": "Node: Nodemon: GRPC Verbose",
 			"runtimeExecutable": "nodemon",
-			"runtimeArgs":["-r","esm", "--inspect", "--trace-warnings"],
+			"runtimeArgs":[],
 			"program": "${workspaceFolder}/index.js",
 			"restart": true,
 			"console": "integratedTerminal",
 			"internalConsoleOptions": "neverOpen",
-			"env": { "LOG_LEVEL" : "debug", "GRPC_VERBOSITY" : "DEBUG", "GRPC_TRACE": "all" },
-			"port": 9990
-		}
+			"env": { "LOG_LEVEL" : "debug", "GRPC_VERBOSITY" : "DEBUG", "GRPC_TRACE": "all" }
+		},
 	]
 }

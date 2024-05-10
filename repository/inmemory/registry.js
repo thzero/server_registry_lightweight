@@ -2,7 +2,7 @@ import { Mutex as asyncMutex } from 'async-mutex';
 
 import RegistryRepository from '../registry.js';
 
-import LibraryUtility from '@thzero/library_common/utility/index.js';
+import LibraryMomentUtility from '@thzero/library_common/utility/moment.js';
 
 class InMemoryRegistryRepository extends RegistryRepository {
 	constructor() {
@@ -24,7 +24,7 @@ class InMemoryRegistryRepository extends RegistryRepository {
 			cleanupInterval = cleanupInterval * 1000;
 
 			this._logger.info2(`HEARTBEAT for CLEANUP`, null, correlationId);
-			const now = LibraryUtility.getTimestamp();
+			const now = LibraryMomentUtility.getTimestamp();
 			const deletable = [];
 			let delta = 0;
 			this._registry.forEach((value, key, map) => {
@@ -116,7 +116,7 @@ class InMemoryRegistryRepository extends RegistryRepository {
 
 		const release = await this._mutexRegistry.acquire();
 		try {
-			node.timestamp = LibraryUtility.getTimestamp();
+			node.timestamp = LibraryMomentUtility.getTimestamp();
 			node.successes = 0;
 			node.successesAccumulator = 0;
 			this._registry.set(node.name, node);
@@ -144,7 +144,7 @@ class InMemoryRegistryRepository extends RegistryRepository {
 				return this._success(correlationId);
 
 			const node = this._registry.get(name);
-			node.timestamp = LibraryUtility.getTimestamp();
+			node.timestamp = LibraryMomentUtility.getTimestamp();
 			if (success) {
 				node.successes += 1;
 				if (node.successes === 1000000) {
