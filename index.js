@@ -1,12 +1,12 @@
-import Constants from './constants';
+import Constants from './constants.js';
 
-import LibraryUtility from '@thzero/library_common/utility/index';
+import LibraryCommonUtility from '@thzero/library_common/utility/index.js';
 
-import ApiPlugin from './boot/plugins/fastify/api';
+import ApiPlugin from './boot/plugins/fastify/api.js';
 
-import BootMain from '@thzero/library_server_fastify/boot';
+import BootMain from '@thzero/library_server_fastify/boot/index.js';
 
-import usageMetricsRepository from '@thzero/library_server/repository/usageMetrics/devnull';
+import usageMetricsRepository from '@thzero/library_server/repository/usageMetrics/devnull.js';
 
 // import appMetricsMonitoringService from '@thzero/library_server_monitoring_appmetrics';
 import pinoLoggerService from '@thzero/library_server_logger_pino';
@@ -23,7 +23,7 @@ class AppBootMain extends BootMain {
 		if (!serviceResourceDiscoverLoader)
 			return;
 
-		await serviceResourceDiscoverLoader.load(LibraryUtility.generateId());
+		await serviceResourceDiscoverLoader.load(LibraryCommonUtility.generateId());
 	}
 
 	_initServicesLoggers() {

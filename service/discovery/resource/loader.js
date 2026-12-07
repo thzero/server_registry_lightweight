@@ -1,6 +1,6 @@
 import Constants from '../../../constants.js';
 
-import LibraryUtility from '@thzero/library_common/utility/index.js';
+import LibraryCommonUtility from '@thzero/library_common/utility/index.js';
 
 import Service from '@thzero/library_server/service/index.js';
 
@@ -31,7 +31,7 @@ class LoaderLightweightResourceDiscoveryService extends Service {
 			let response = null;
 			let node = null;
 			for(const resource of resources) {
-				node = LibraryUtility.cloneDeep(resource);
+				node = LibraryCommonUtility.cloneDeep(resource);
 				node.static = true;
 				this._logger.info2(`\tresource: ${node.name}`, null, correlationId);
 				response = await this._serviceResourceDiscovery.register(correlationId, node);

@@ -2,7 +2,7 @@ import { Mutex as asyncMutex } from 'async-mutex';
 
 import Constants from '../../constants.js';
 
-import LibraryUtility from '@thzero/library_common/utility/index.js';
+import LibraryMomentUtility from '@thzero/library_common/utility/moment.js';
 
 import BaseRedisRepository from '@thzero/library_server_repository_redis_ioredis/index.js';
 
@@ -130,7 +130,7 @@ class RedisRegistryRepository extends BaseRedisRepository {
 
 		const release = await this._mutexRegistry.acquire();
 		try {
-			node.timestamp = LibraryUtility.getTimestamp();
+			node.timestamp = LibraryMomentUtility.getTimestamp();
 			node.successes = 0;
 			node.successesAccumulator = 0;
 			const nodeR = JSON.stringify(node);
@@ -166,7 +166,7 @@ class RedisRegistryRepository extends BaseRedisRepository {
 
 			const nodeJ = JSON.parse(node);
 			await client.srem('set', node);
-			nodeJ.timestamp = LibraryUtility.getTimestamp();
+			nodeJ.timestamp = LibraryMomentUtility.getTimestamp();
 			if (success) {
 				nodeJ.successes += 1;
 				if (nodeJ.successes === 1000000) {
